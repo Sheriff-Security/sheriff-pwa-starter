@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheriff Security — Уведомления</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles/styles.css">
+<meta name="theme-color" content="#111111"/>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <span class="badge">PWA • Sheriff Security</span>
+      <h1>Ваши уведомления и оплата</h1>
+      <p class="small">Установите приложение на телефон: Меню браузера → «Добавить на экран».</p>
+      <div class="actions">
+        <button id="installBtn" style="display:none">Установить приложение</button>
+        <button id="enablePush">Включить push‑уведомления</button>
+        <button id="kaspiBtn">Оплатить через Kaspi</button>
+      </div>
+      <p id="status" class="small"></p>
+    </div>
+
+    <div class="card">
+      <h2>Данные клиента</h2>
+      <div class="row">
+        <div>
+          <label>Тип клиента</label>
+          <select id="clientType">
+            <option value="home">Квартира / Дом</option>
+            <option value="legal">Юридическое лицо</option>
+          </select>
+        </div>
+        <div>
+          <label>Город</label>
+          <select id="city">
+            <option value="Алматы">Алматы</option>
+            <option value="Астана">Астана</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Ответственное лицо</label>
+          <input id="responsible" placeholder="ФИО">
+        </div>
+        <div>
+          <label>Должность (для юр.лица)</label>
+          <input id="role" placeholder="Бухгалтер / Директор">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Телефон</label>
+          <input id="phone" placeholder="+7 7xx xxx xx xx">
+        </div>
+        <div>
+          <label>Email</label>
+          <input id="email" placeholder="name@example.com">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>№ договора / объекта</label>
+          <input id="contract" placeholder="Напр.: 13283 / 2025-001">
+        </div>
+        <div>
+          <label>Адрес</label>
+          <input id="address" placeholder="улица, дом, офис/кв.">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="save">Сохранить</button>
+        <button id="sendToCRM">Отправить в CRM</button>
+      </div>
+      <p class="small">Данные сохраняются локально в вашем устройстве. Для отправки в CRM нужен ваш веб‑адрес (вставьте в <code>scripts/app.js</code>).</p>
+      <p id="saveStatus" class="small"></p>
+    </div>
+
+    <div class="card">
+      <h2>Служебная информация</h2>
+      <p class="small">
+        Push требуют настройки Firebase Cloud Messaging (ключи VAPID/FCM). 
+        Ссылка на оплату Kaspi вставляется в <code>scripts/app.js</code>.
+      </p>
+    </div>
+  </div>
+
+<script src="/scripts/app.js"></script>
+</body>
+</html>
